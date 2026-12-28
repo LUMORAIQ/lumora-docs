@@ -25,6 +25,7 @@ Reviewed the complete text tree of LUMORAIQ/lumora-api at main commit `4285a36b1
 
 - Sign in as a company admin, manager or reader and access only own company data.
 - Display dashboard based on actual persisted sales; filter by date and store; compare revenue, transactions and average ticket with equal-length prior period.
+- Categorize products, adjust stock, and review the tenant-scoped movement ledger with before/after quantity, reason and actor.
 - See current stock exceptions and rank stores. Export the dashboard and print an executive report.
 - Create, update and remove operation data via forms; validate input, handle missing records, duplicated records and FK conflicts.
 - Record a sale with multiple lines; update/delete it transactionally; import CSV preview and all-or-nothing JSON batch.
@@ -38,20 +39,20 @@ Navy, blue, cyan and white. Inter self-hosted, responsive sidebar, KPI cards, co
 
 ## Tests and verification
 
-- Backend Java 21 / Spring Boot 4.1: Maven verify: 3 HTTP integration scenarios passed against H2; the same 3 scenarios passed against PostgreSQL 17.12. These cover authentication, role enforcement, tenant isolation, user creation/disablement, stock validation and uniqueness, derived sale totals and import rollback.
+- Backend Java 21 / Spring Boot 4.1: Maven verify: 4 HTTP integration scenarios passed against H2; the same 4 scenarios passed against PostgreSQL 17.12. These cover authentication, role enforcement, tenant isolation, user creation/disablement, manager authorization, product category editing, stock validation and uniqueness, stock movement history and tenant isolation, derived sale totals and import rollback.
 - Frontend Angular 22: production build (Angular 22.3.4) and all 3 CSV unit tests passed.
-- The standalone packaged JAR was started in demo mode and its real Angular UI tested in Chromium: login, dashboard, period filters, store create/edit/delete, catalog, sale creation, KPI update, report CSV export and mobile navigation all passed. Desktop and 390px mobile layouts were visually checked.
-- A fresh standalone PostgreSQL runtime was verified; Docker Compose and GitHub Actions were configured but have not been executed here. Local deployment and legacy migration must be validated on the owner's actual environment. The current development profile uses Hibernate schema update; data migration must be reviewed on the actual database.
+- The standalone packaged JAR was started in demo mode and its real Angular UI tested in Chromium: login, dashboard, period filters, store create/edit/delete, catalog, sale creation, KPI update, report CSV export and mobile navigation all passed. Desktop and 390px mobile layouts were visually checked. Final acceptance also verified all administration routes, category editing, stock adjustments and the movement ledger, real CSV import and read-only viewer navigation.
+- A fresh standalone PostgreSQL runtime was verified; Docker Compose and GitHub Actions run 52377646068 on the final implementation passed all three jobs (backend, PostgreSQL integration, frontend). Docker itself has not been executed here. Local deployment and legacy migration must be validated on the owner's actual environment. The current development profile uses Hibernate schema update; data migration must be reviewed on the actual database.
 
 ## Product boundaries (not hidden)
 
-The original MVP excludes generative AI, microservices, Kafka, Python ETL, cloud deployment, notifications and mobile-native development. The executive summary is a transparent rules engine. It does not invent shrinkage, HR, margin or IT metrics for which there are no source records. Data for suppliers, products, stores and inventory may be edited; sales history doesn't mutate inventory snapshots. The dashboard currency is EUR. Tenant-level company onboarding/deletion and permission role definitions are operator tasks. For production: managed database backups, schema migrations, rate limiting, audit events, pagination/aggregate query optimization for large data, observability, TLS, stronger token lifecycle and penetration testing.
+The original MVP excludes generative AI, microservices, Kafka, Python ETL, cloud deployment, notifications and mobile-native development. The executive summary is a transparent rules engine. It does not invent shrinkage, HR, margin or IT metrics for which there are no source records. Data for suppliers, categorized products, stores and inventory may be edited. The inventory ledger records opening, entry, exit and closure with before/after balances, reason and actor. Sales history does not mutate inventory snapshots. The dashboard currency is EUR. Tenant-level company onboarding/deletion and permission role definitions are operator tasks. For production: managed database backups, schema migrations, rate limiting, audit events, pagination/aggregate query optimization for large data, observability, TLS, stronger token lifecycle and penetration testing.
 
 ## Development priorities after acceptance
 
 1. Merge release candidate after local review/CI. Rotate previously exposed secrets; validate existing database migration.
 2. Launch local PostgreSQL demo and run acceptance with a clean database.
-3. Validate the configured CI PostgreSQL job and choose deployment infrastructure.
+3. Choose deployment infrastructure if desired.
 4. Add optional cost/margin, procurement, inventory movements, HR and IT data domains only when their data contracts are defined.
 5. Add AI assistant with scoped evidence and provider choice, budget, token limits and user authorization; keep the rules-based report available offline.
 

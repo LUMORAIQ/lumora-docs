@@ -79,6 +79,7 @@ erDiagram
     STORES ||--o{ INVENTORY : stores
     PRODUCTS ||--o{ INVENTORY : tracked
     SUPPLIERS ||--o{ PRODUCTS : supplies
+    COMPANY ||--o{ INVENTORY_MOVEMENTS : records
 
     STORES {
         int id PK
@@ -98,6 +99,7 @@ erDiagram
         string sku
         string name
         string description
+        string category
         decimal unit_price
         string status
         datetime created_at
@@ -112,6 +114,23 @@ erDiagram
         int maximum_stock
         string status
         datetime updated_at
+    }
+
+    INVENTORY_MOVEMENTS {
+        int id PK
+        int company_id
+        int inventory_id
+        int store_id
+        string store
+        int product_id
+        string product
+        int previous_quantity
+        int current_quantity
+        int delta
+        string movement_type
+        string reason
+        string actor
+        datetime occurred_at
     }
 
     SUPPLIERS {
@@ -275,3 +294,5 @@ The database has been designed following enterprise software best practices.
 ## Tenant integrity
 
 Department belongs to a company; store, product, supplier and user already do. Inventory and sales inherit ownership from the store; sale lines inherit ownership from their sale. SKU is unique within each company on fresh schemas, inventory has unique store+product and targets have unique company+period. Services validate all related objects against the authenticated tenant. See the API repository migration note for pre-existing schemas.
+
+Inventory movement IDs and labels are stored as historical snapshots; they are not foreign keys that cascade on deletion. Opening balances, entries, exits and closures are appended to the ledger. Imported historical sales do not decrement stock automatically.
