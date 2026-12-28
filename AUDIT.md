@@ -1,6 +1,6 @@
 # LUMORA · Technical audit and MVP completion
 
-**28 December 2026** · Local candidate branch `feature/lumora-mvp` · Portfolio release candidate v0.1
+**28 December 2026** · Portfolio MVP v0.1 · Merged into `main` after initial owner approval
 
 ## Scope and baseline
 
@@ -50,10 +50,10 @@ The original MVP excludes generative AI, microservices, Kafka, Python ETL, cloud
 
 ## Development priorities after acceptance
 
-1. Merge release candidate after local review/CI. Rotate previously exposed secrets; validate existing database migration.
+1. Merge completed after initial visual approval and successful pull-request CI. Rotate previously exposed secrets; validate existing database migration.
 2. Launch local PostgreSQL demo and run acceptance with a clean database.
 3. Choose deployment infrastructure if desired.
 4. Add optional cost/margin, procurement, inventory movements, HR and IT data domains only when their data contracts are defined.
 5. Add AI assistant with scoped evidence and provider choice, budget, token limits and user authorization; keep the rules-based report available offline.
 
-The LUMORAIQ organization installation has now been authorized and creation of feature branches verified. The release candidate is prepared for review on feature/lumora-mvp, not directly on main. No changes are to be made to production or main until the owner reviews the proposed changes.
+The owner explicitly approved merging both pull requests into `main` on 28 December 2026. The application and visual documentation were merged in lumora-api PR #1; updated technical documentation was merged in lumora-docs PR #1. Both merged trees were checked against their approved feature branch tips. The owner will complete the local acceptance review; this merge is not a production deployment.

@@ -56,6 +56,6 @@ Business managers and executives who need to monitor business performance and ma
 - Notifications
 - Mobile application
 
-## MVP release candidate
+## MVP v0.1 — merged
 
-The full-stack implementation is in lumora-api, with Angular under frontend/. The executive summary is rule-based, not an LLM. See [AUDIT.md](AUDIT.md) for functionality, verification and operational boundaries.
+The full-stack implementation is merged into main in lumora-api, with Angular under frontend/. The executive summary is rule-based, not an LLM. See [AUDIT.md](AUDIT.md) for functionality, verification and operational boundaries.

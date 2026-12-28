@@ -8,6 +8,6 @@
 | 4 Data | CSV sales import/export, transactional sales, inventory ledger, KPI calculations, monthly targets, reports | MVP implemented |
 | 5 AI | LLM assistant, natural-language questions, predictive analytics | Future; deterministic summary is available |
 | 6 DevOps | Docker Compose, CI tests and build | PostgreSQL and CI verified; Docker/cloud deployment outside acceptance |
-| 7 Portfolio release | Review/merge, fresh PostgreSQL demo, public deployment if desired | Functional acceptance complete; subjective visual review and merge pending |
+| 7 Portfolio release | Review/merge, fresh PostgreSQL demo, public deployment if desired | Merged into main; functional acceptance and initial owner visual approval complete; owner-side local acceptance pending |
 
 See [technical audit](AUDIT.md) for limitations and the definition of completeness.

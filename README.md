@@ -1,12 +1,12 @@
 # LUMORA
 
-## AI-Powered Decision Intelligence
+## Decision Intelligence
 
-LUMORA is a Decision Intelligence platform designed for future AI integration that helps organizations transform business data into actionable insights through executive dashboards, KPIs, automation and artificial intelligence.
+LUMORA is a Decision Intelligence platform designed for future AI integration that helps organizations transform business data into actionable insights through executive dashboards, KPIs, automation and planned artificial intelligence.
 
 ## About LUMORA
 
-LUMORA is a multi-tenant SaaS platform designed to help businesses transform operational data into actionable decisions through dashboards, KPIs and AI-powered insights.
+LUMORA is a multi-tenant SaaS platform designed to help businesses transform operational data into actionable decisions through dashboards, KPIs and rule-based insights in the current MVP. Generative AI is reserved for a future release.
 
 The idea for LUMORA was born from my professional experience as a Data Analyst in the retail sector, where I worked extensively with sales, inventory, executive reporting and business intelligence. One recurring challenge was seeing decision-makers depend on multiple reports, spreadsheets and manual processes just to understand what was happening in their business.
 
@@ -34,7 +34,9 @@ More importantly, LUMORA represents my own professional transition from **Data A
 
 ## Project Status
 
-MVP v0.1 release candidate · [technical audit](AUDIT.md) · [run the application](https://github.com/LUMORAIQ/lumora-api)
+MVP v0.1 implemented and merged into `main` on 28 December 2026. Automated and browser acceptance passed before merge; owner-side local acceptance and production deployment remain separate steps.
+
+[Technical audit](AUDIT.md) · [Run the application](https://github.com/LUMORAIQ/lumora-api) · [Application gallery](https://github.com/LUMORAIQ/lumora-api/blob/main/docs/media/README.md)
 
 ## Documentation
 
@@ -46,6 +48,6 @@ This repository contains the functional and technical documentation for the LUMO
 
 Creator and Software Developer of LUMORAIQ
 
-AI-Powered Decision Intelligence Platform
+Decision Intelligence Platform
 
 © 2026 LUMORAIQ. All rights reserved.
