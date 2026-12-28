@@ -2,7 +2,7 @@
 
 ## AI-Powered Decision Intelligence
 
-LUMORA is an AI-powered Decision Intelligence platform that helps organizations transform business data into actionable insights through executive dashboards, KPIs, automation and artificial intelligence.
+LUMORA is a Decision Intelligence platform designed for future AI integration that helps organizations transform business data into actionable insights through executive dashboards, KPIs, automation and artificial intelligence.
 
 ## About LUMORA
 
@@ -24,18 +24,17 @@ More importantly, LUMORA represents my own professional transition from **Data A
 
 - Java 21
 - Spring Boot
-- Angular
+- Angular 22
 - PostgreSQL
 - Spring Security
 - Docker
 - OpenAPI / Swagger
 - JUnit & Mockito
-- Python (ETL)
-- AI Integration
+- Python ETL and AI integration (future phases)
 
 ## Project Status
 
-Under Development
+MVP v0.1 release candidate · [technical audit](AUDIT.md) · [run the application](https://github.com/LUMORAIQ/lumora-api)
 
 ## Documentation
 

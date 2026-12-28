@@ -34,7 +34,7 @@ Business managers and executives who need to monitor business performance and ma
 
 - Java 21
 - Spring Boot
-- Angular
+- Angular 22
 - PostgreSQL
 - Spring Security
 - JPA / Hibernate
@@ -52,9 +52,10 @@ Business managers and executives who need to monitor business performance and ma
 - Kafka
 - Python ETL
 - Cloud deployment
-- CI/CD
+- Production-grade CI/CD and hosting (basic CI is included)
 - Notifications
 - Mobile application
-- CI/CD
-- Notifications
-- Mobile application
+
+## MVP release candidate
+
+The full-stack implementation is in lumora-api, with Angular under frontend/. The executive summary is rule-based, not an LLM. See [AUDIT.md](AUDIT.md) for functionality, verification and operational boundaries.

@@ -94,8 +94,8 @@ Database
 
 ## Frontend
 
-- Angular
-- TypeScript
+- Angular 22 standalone
+- TypeScript 6
 - Responsive Design
 - REST API Consumer
 - JWT Authentication
@@ -126,7 +126,10 @@ Database
 
 - JWT Authentication
 - Role-Based Access Control (RBAC)
-- Password Encryption (BCrypt)
+- Password hashing (BCrypt)
+- Authenticated tenant scoping in service and repository queries
+- ADMIN, MANAGER and VIEWER role policies
+- Environment-variable JWT secret and optional demo/bootstrap profiles
 
 ---
 
@@ -163,8 +166,8 @@ Business data is logically isolated.
 - SAP Integration
 - Microsoft Dynamics
 - Oracle ERP
-- CSV Import
 - Excel Import
+- External ETL (CSV is already in MVP)
 
 ---
 
@@ -222,3 +225,8 @@ This structure ensures separation of responsibilities, maintainability and scala
 
 ```
 
+
+
+## Runtime layout
+
+The existing API repository hosts the Angular workspace in frontend/ and backend in src/. Local Angular dev proxy and Nginx route the same-origin /api path to Spring Boot; the backend persists to PostgreSQL (or explicit H2 demo). Monthly targets and a deterministic rules summary support decision-making without any paid AI service.

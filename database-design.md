@@ -16,6 +16,7 @@ Responsible for user management, authentication and organizational structure.
 erDiagram
 
     COMPANY ||--o{ USERS : contains
+    COMPANY ||--o{ DEPARTMENT : owns
     USERS }o--|| ROLE : assigned
     USERS }o--|| DEPARTMENT : belongs_to
 
@@ -53,6 +54,7 @@ erDiagram
 
     DEPARTMENT {
         int id PK
+        int company_id FK
         string name
         string description
         string cost_center
@@ -76,6 +78,8 @@ erDiagram
 
     STORES ||--o{ INVENTORY : stores
     PRODUCTS ||--o{ INVENTORY : tracked
+    SUPPLIERS ||--o{ PRODUCTS : supplies
+    COMPANY ||--o{ INVENTORY_MOVEMENTS : records
 
     STORES {
         int id PK
@@ -83,7 +87,7 @@ erDiagram
         string name
         string city
         string country
-        string manager
+        string address
         boolean active
         datetime created_at
     }
@@ -91,9 +95,11 @@ erDiagram
     PRODUCTS {
         int id PK
         int company_id FK
+        int supplier_id FK
         string sku
         string name
         string description
+        string category
         decimal unit_price
         string status
         datetime created_at
@@ -105,8 +111,26 @@ erDiagram
         int product_id FK
         int quantity
         int minimum_stock
+        int maximum_stock
         string status
         datetime updated_at
+    }
+
+    INVENTORY_MOVEMENTS {
+        int id PK
+        int company_id
+        int inventory_id
+        int store_id
+        string store
+        int product_id
+        string product
+        int previous_quantity
+        int current_quantity
+        int delta
+        string movement_type
+        string reason
+        string actor
+        datetime occurred_at
     }
 
     SUPPLIERS {
@@ -117,6 +141,7 @@ erDiagram
         string email
         string phone
         string country
+        boolean active
         datetime created_at
     }
 ```
@@ -131,6 +156,9 @@ Responsible for sales transactions and business reporting.
 erDiagram
 
     STORES ||--o{ SALES : generates
+    SALES ||--o{ SALE_ITEMS : contains
+    PRODUCTS ||--o{ SALE_ITEMS : sold_as
+    COMPANY ||--o{ KPI_TARGETS : sets
 
     STORES {
         int id PK
@@ -142,13 +170,33 @@ erDiagram
     SALES {
         int id PK
         int store_id FK
-        date sale_date
+        datetime sale_date
+        string sale_type
         decimal subtotal
         decimal tax
         decimal total
         string payment_method
         datetime created_at
     }
+
+    SALE_ITEMS {
+        int id PK
+        int sale_id FK
+        int product_id FK
+        int quantity
+        decimal unit_price
+        decimal discount
+        decimal tax
+        decimal total
+    }
+
+    KPI_TARGETS {
+        int id PK
+        int company_id FK
+        string period
+        decimal revenue_goal
+    }
+
 ```
 
 ---
@@ -181,9 +229,9 @@ Represents the operational side of the business.
 
 Stores transactional information used for reporting and analytics.
 
-- Sales
+- Sales and SaleItems
 - Revenue
-- Executive KPIs
+- Monthly company KPI targets
 
 ---
 
@@ -199,7 +247,6 @@ Future releases may introduce:
 
 ## Sales
 
-- SALE_ITEMS
 - PAYMENTS
 - RETURNS
 
@@ -243,3 +290,9 @@ The database has been designed following enterprise software best practices.
 - Spring Data JPA ready
 - Scalable for SaaS environments
 - Designed for future AI and analytics capabilities
+
+## Tenant integrity
+
+Department belongs to a company; store, product, supplier and user already do. Inventory and sales inherit ownership from the store; sale lines inherit ownership from their sale. SKU is unique within each company on fresh schemas, inventory has unique store+product and targets have unique company+period. Services validate all related objects against the authenticated tenant. See the API repository migration note for pre-existing schemas.
+
+Inventory movement IDs and labels are stored as historical snapshots; they are not foreign keys that cascade on deletion. Opening balances, entries, exits and closures are appended to the ledger. Imported historical sales do not decrement stock automatically.
